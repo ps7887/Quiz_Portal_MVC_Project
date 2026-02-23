@@ -1,0 +1,30 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+	ViewData["Title"] = "Quiz Result";
+}
+@model Quiz_Portal_MVC_Project.Models.QuizResultViewModel
+
+<div class="container mt-5">
+    <div class="card shadow-lg">
+        <div class="card-header bg-primary text-white text-center">
+            <h3>@Model.QuizTitle - Result</h3>
+        </div>
+
+        <div class="card-body text-center">
+            <h4>@Model.Score / @Model.TotalMarks</h4>
+            <h5>@Model.Percentage %</h5>
+
+            <span class="badge @(Model.Status == "PASS" ? "bg-success" : "bg-danger")">
+                @Model.Status
+            </span>
+
+            <div class="mt-4">
+                <a asp-action="Index" class="btn btn-dark">
+                    Back to Quizzes
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

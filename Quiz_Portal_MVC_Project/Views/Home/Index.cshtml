@@ -1,0 +1,29 @@
+﻿@model IEnumerable<Quiz_Portal_MVC_Project.Models.QuizViewModel>
+@* @model List<QuizViewModel> *@
+
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold">Available Quizzes</h2>
+        <a class="btn btn-primary" asp-action="Create">+ Create Quiz</a>
+    </div>
+
+    <div class="row">
+        @foreach (var quiz in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">@quiz.Title</h5>
+                        <p class="text-muted">Total Marks: @quiz.TotalMarks</p>
+                        <a asp-controller="Home"
+                           asp-action="Details"
+                           asp-route-quizId="@quiz.QuizId"
+                           class="btn btn-primary">
+                            Attempt Quiz
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
